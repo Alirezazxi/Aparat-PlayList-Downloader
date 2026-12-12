@@ -1,0 +1,71 @@
+<Window x:Class="AparatDownloader.App.Controls.AboutDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About Us"
+        FlowDirection="LeftToRight"
+        WindowStartupLocation="CenterOwner"
+        SizeToContent="WidthAndHeight"
+        MinWidth="580"
+        MaxHeight="760"
+        ResizeMode="CanResizeWithGrip"
+        Background="{DynamicResource BgCanvasBrush}">
+    <Border BorderBrush="{DynamicResource NavyDeepBrush}" BorderThickness="1" Margin="6">
+        <Border BorderBrush="{DynamicResource GoldAccentBrush}" BorderThickness="1" Margin="2">
+            <DockPanel>
+                <Border DockPanel.Dock="Bottom" Background="{DynamicResource NavyDeepBrush}" BorderBrush="{DynamicResource GoldAccentBrush}" BorderThickness="0,1,0,0" Padding="14,10">
+                    <Grid FlowDirection="LeftToRight">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Image Source="pack://application:,,,/Assets/telegram_logo.png" Width="18" Height="18" Margin="0,0,8,0"/>
+                            <TextBlock FontFamily="{StaticResource ClassicLatinSerifFont}" FontSize="14" VerticalAlignment="Center" Foreground="{DynamicResource GoldAccentBrush}" TextWrapping="NoWrap">
+                                <Hyperlink NavigateUri="https://t.me/Alirezazxi" RequestNavigate="Link_RequestNavigate" Foreground="{DynamicResource GoldAccentBrush}">@Alirezazxi</Hyperlink>
+                                <Run Text="  |  " Foreground="{DynamicResource TextOnNavyBrush}"/>
+                                <Hyperlink NavigateUri="https://t.me/CivilUMA" RequestNavigate="Link_RequestNavigate" Foreground="{DynamicResource GoldAccentBrush}">@CivilUMA</Hyperlink>
+                            </TextBlock>
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="Close" Click="Close_Click" Padding="18,6" Background="{DynamicResource GoldAccentBrush}" Foreground="{DynamicResource NavyDeepBrush}" BorderBrush="{DynamicResource GoldDarkBrush}" BorderThickness="1" FontFamily="{StaticResource ClassicLatinSerifFont}" FontWeight="Bold" Cursor="Hand"/>
+                    </Grid>
+                </Border>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="620" Padding="26,22">
+                    <StackPanel HorizontalAlignment="Center" FlowDirection="LeftToRight">
+                        <Image Source="pack://application:,,,/Assets/logo.png" Width="72" Height="72" Margin="0,0,0,12"/>
+                        <TextBlock Text="Aparat PlayList Downloader" FontFamily="{StaticResource ClassicLatinSerifFont}" FontSize="15.5" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center" TextWrapping="NoWrap" Margin="0,0,0,14"/>
+
+                        <Border Background="{DynamicResource BgCardBrush}" BorderBrush="{DynamicResource BorderSilverBrush}" BorderThickness="1" CornerRadius="6" Padding="24,18">
+                            <StackPanel>
+                                <TextBlock Text="Designer: Alireza Abbaszadeh"
+                                           FontFamily="{StaticResource ClassicLatinSerifFont}" FontSize="15.5"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" TextAlignment="Center" TextWrapping="NoWrap" Margin="0,0,0,10"/>
+
+                                <TextBlock FontFamily="{StaticResource ClassicLatinSerifFont}" FontSize="14.5"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" TextAlignment="Center" TextWrapping="NoWrap" Margin="0,0,0,10">
+                                    <Run Text="Our Telegram Group: "/>
+                                    <Hyperlink NavigateUri="https://t.me/CivilUMA" RequestNavigate="Link_RequestNavigate" Foreground="{DynamicResource GoldDarkBrush}">@CivilUMA</Hyperlink>
+                                </TextBlock>
+
+                                <TextBlock FontFamily="{StaticResource ClassicLatinSerifFont}" FontSize="14.5"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" TextAlignment="Center" TextWrapping="NoWrap" Margin="0,0,0,10">
+                                    <Run Text="Personal Telegram: "/>
+                                    <Hyperlink NavigateUri="https://t.me/Alirezazxi" RequestNavigate="Link_RequestNavigate" Foreground="{DynamicResource GoldDarkBrush}">@Alirezazxi</Hyperlink>
+                                </TextBlock>
+
+                                <TextBlock Text="For access to the latest useful software, visit our GitHub:"
+                                           FontFamily="{StaticResource ClassicLatinSerifFont}" FontSize="14"
+                                           Foreground="{DynamicResource TextMutedBrush}" TextAlignment="Center" TextWrapping="NoWrap"/>
+
+                                <TextBlock FontFamily="{StaticResource ClassicLatinSerifFont}" FontSize="15.5"
+                                           TextAlignment="Center" TextWrapping="NoWrap" Margin="0,6,0,0">
+                                    <Hyperlink NavigateUri="https://github.com/Alirezazxi" RequestNavigate="Link_RequestNavigate" Foreground="{DynamicResource GoldDarkBrush}">github.com/Alirezazxi</Hyperlink>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Border>
+</Window>

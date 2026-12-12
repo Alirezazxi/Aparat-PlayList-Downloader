@@ -1,0 +1,8 @@
+bin/
+obj/
+dist/
+release_out/
+src/AparatDownloader.Setup/Payload/
+*.user
+*.suo
+.vs/

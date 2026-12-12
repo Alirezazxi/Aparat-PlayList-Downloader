@@ -1,0 +1,57 @@
+name: Build and Release Aparat PlayList Downloader
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Release version tag (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Run automated tests
+        run: dotnet run --project tests/AparatDownloader.Tests/AparatDownloader.Tests.csproj -c Release
+
+      - name: Publish self-contained AparatDownloader.exe
+        run: |
+          dotnet publish src/AparatDownloader.App/AparatDownloader.App.csproj -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true /p:IncludeNativeLibrariesForSelfExtract=true /p:EnableCompressionInSingleFile=true -o src/AparatDownloader.Setup/Payload
+
+      - name: Build Graphical Setup.exe
+        run: |
+          dotnet publish src/AparatDownloader.Setup/AparatDownloader.Setup.csproj -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true /p:IncludeNativeLibrariesForSelfExtract=true /p:EnableCompressionInSingleFile=true -o release_out
+
+      - name: Copy portable exe
+        run: copy src\AparatDownloader.Setup\Payload\AparatDownloader.exe release_out\AparatPlayListDownloader_Portable.exe
+
+      - name: Determine release tag
+        id: tag
+        shell: pwsh
+        run: |
+          $t = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ github.event.inputs.tag_name }}" } else { "${{ github.ref_name }}" }
+          echo "tag=$t" >> $env:GITHUB_OUTPUT
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.tag }}
+          name: Aparat PlayList Downloader ${{ steps.tag.outputs.tag }}
+          files: |
+            release_out/AparatPlayListDownloader_Setup.exe
+            release_out/AparatPlayListDownloader_Portable.exe

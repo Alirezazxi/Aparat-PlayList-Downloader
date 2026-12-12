@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RollForward>Major</RollForward>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <AssemblyName>AparatDownloader</AssemblyName>
+    <RootNamespace>AparatDownloader.App</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>Aparat PlayList Downloader</Product>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AparatDownloader.Core\AparatDownloader.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\**" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,97 @@
+<Window x:Class="AparatDownloader.App.Controls.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="تنظیمات — Settings"
+        WindowStartupLocation="CenterOwner"
+        SizeToContent="Height"
+        Width="560"
+        MaxHeight="760"
+        ResizeMode="CanResizeWithGrip"
+        Background="{DynamicResource BgCanvasBrush}">
+    <DockPanel>
+        <Border DockPanel.Dock="Bottom" Background="{DynamicResource BgIvoryBrush}" BorderBrush="{DynamicResource BorderSilverBrush}" BorderThickness="0,1,0,0" Padding="16,10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="ذخیره تنظیمات / Save" Click="Save_Click" Padding="16,7" Margin="0,0,8,0" Background="{DynamicResource NavyDeepBrush}" Foreground="{DynamicResource TextOnNavyBrush}" BorderBrush="{DynamicResource GoldAccentBrush}" BorderThickness="1" FontFamily="{DynamicResource GoharFont}" Cursor="Hand"/>
+                <Button Content="انصراف / Cancel" Click="Cancel_Click" Padding="16,7" Background="{DynamicResource BgCardBrush}" Foreground="{DynamicResource TextPrimaryBrush}" BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1" FontFamily="{DynamicResource GoharFont}" Cursor="Hand"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="650" Padding="18">
+            <StackPanel FlowDirection="RightToLeft">
+                <TextBlock Text="تنظیمات دانلود، ظاهر و فونت" FontFamily="{DynamicResource GoharFont}" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+
+                <TextBlock Text="پوشه پیش‌فرض دانلود" FontFamily="{DynamicResource GoharFont}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,6,0,4"/>
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="DefaultDirBox" Grid.Column="0" FlowDirection="LeftToRight" Padding="8,6" Background="{DynamicResource BgInputBrush}" Foreground="{DynamicResource TextPrimaryBrush}" BorderBrush="{DynamicResource BorderStrongBrush}"/>
+                    <Button Grid.Column="1" Content="انتخاب..." Click="BrowseDir_Click" Margin="8,0,0,0" Padding="12,6" Background="{DynamicResource BgCardBrush}" Foreground="{DynamicResource TextPrimaryBrush}" BorderBrush="{DynamicResource BorderStrongBrush}" FontFamily="{DynamicResource GoharFont}"/>
+                </Grid>
+
+                <TextBlock Text="کیفیت ویدیوی ترجیحی" FontFamily="{DynamicResource GoharFont}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,6,0,4"/>
+                <ComboBox x:Name="PreferredQualityBox" FlowDirection="LeftToRight" Padding="8,6" Margin="0,0,0,10">
+                    <ComboBoxItem Content="1080p"/>
+                    <ComboBoxItem Content="720p"/>
+                    <ComboBoxItem Content="480p"/>
+                    <ComboBoxItem Content="360p"/>
+                    <ComboBoxItem Content="240p"/>
+                </ComboBox>
+
+                <!-- Font Family & Text Size Controls inside Settings -->
+                <Grid Margin="0,4,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="فونت برنامه — Font" FontFamily="{DynamicResource GoharFont}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="FontFamilyBox" FlowDirection="LeftToRight" Padding="8,6">
+                            <ComboBoxItem Content="Gohar" Tag="Gohar"/>
+                            <ComboBoxItem Content="IranNastaliq" Tag="IranNastaliq"/>
+                            <ComboBoxItem Content="Classic Serif (Palatino / Georgia)" Tag="ClassicSerif"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock x:Name="FontSizeLabel" Text="اندازه متن — 13.5" FontFamily="{DynamicResource GoharFont}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,4"/>
+                        <Slider x:Name="FontSizeSlider" Minimum="10" Maximum="22" TickFrequency="0.5" IsSnapToTickEnabled="True" ValueChanged="FontSizeSlider_ValueChanged" VerticalAlignment="Center" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,4,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="حداکثر تعداد تلاش مجدد" FontFamily="{DynamicResource GoharFont}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,4"/>
+                        <TextBox x:Name="MaxRetriesBox" FlowDirection="LeftToRight" Padding="8,6" Background="{DynamicResource BgInputBrush}" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="تأخیر اولیه تلاش مجدد — sec" FontFamily="{DynamicResource GoharFont}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,4"/>
+                        <TextBox x:Name="RetryDelayBox" FlowDirection="LeftToRight" Padding="8,6" Background="{DynamicResource BgInputBrush}" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Text="محدودیت سرعت دانلود — KB/s (صفر = نامحدود)" FontFamily="{DynamicResource GoharFont}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,6,0,4"/>
+                <TextBox x:Name="SpeedLimitBox" FlowDirection="LeftToRight" Padding="8,6" Margin="0,0,0,10" Background="{DynamicResource BgInputBrush}" Foreground="{DynamicResource TextPrimaryBrush}"/>
+
+                <TextBlock Text="رفتار در زمان تکراری بودن نام فایل" FontFamily="{DynamicResource GoharFont}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,6,0,4"/>
+                <ComboBox x:Name="CollisionBox" Padding="8,6" Margin="0,0,0,12" FontFamily="{DynamicResource GoharFont}">
+                    <ComboBoxItem Content="تغییر نام خودکار — AutoRename" Tag="AutoRename"/>
+                    <ComboBoxItem Content="پرسش از کاربر — Ask" Tag="Ask"/>
+                    <ComboBoxItem Content="بازنویسی فایل — Overwrite" Tag="Overwrite"/>
+                    <ComboBoxItem Content="رد کردن — Skip" Tag="Skip"/>
+                </ComboBox>
+
+                <CheckBox x:Name="AutoRetryCheck" Content="تلاش مجدد خودکار پس از خطای موقت شبکه" FontFamily="{DynamicResource GoharFont}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,4"/>
+                <CheckBox x:Name="ContinuePlaylistCheck" Content="ادامه دانلود پلی‌لیست در صورت خطای یک ویدیو" FontFamily="{DynamicResource GoharFont}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,4"/>
+                <CheckBox x:Name="AutoPlaylistFolderCheck" Content="ساخت خودکار پوشه جداگانه به نام هر پلی‌لیست" FontFamily="{DynamicResource GoharFont}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,4"/>
+                <CheckBox x:Name="AutoUseNextBestCheck" Content="استفاده خودکار از بهترین کیفیت موجود بعدی در پلی‌لیست هنگام نبود کیفیت ترجیحی" FontFamily="{DynamicResource GoharFont}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,4"/>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

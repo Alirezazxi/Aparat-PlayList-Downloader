@@ -1,0 +1,39 @@
+<Window x:Class="AparatDownloader.App.Controls.SEMessageBox"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStartupLocation="CenterOwner"
+        SizeToContent="Height"
+        Width="460"
+        MaxHeight="760"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="False"
+        Background="{DynamicResource BgCardBrush}"
+        BorderBrush="{DynamicResource NavyDeepBrush}"
+        BorderThickness="1">
+    <Border BorderBrush="{DynamicResource GoldAccentBrush}" BorderThickness="1" Margin="3">
+        <DockPanel>
+            <!-- 3-Column Header -->
+            <Grid DockPanel.Dock="Top" Height="46" Background="{DynamicResource NavyDeepBrush}" FlowDirection="LeftToRight">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Image Grid.Column="0" Source="pack://application:,,,/Assets/logo.png" Width="26" Height="26" Margin="12,0,8,0" VerticalAlignment="Center"/>
+                <TextBlock x:Name="TitleText" Grid.Column="1" Foreground="{DynamicResource TextOnNavyBrush}" FontWeight="Bold" FontSize="13.5" VerticalAlignment="Center" FontFamily="{DynamicResource GoharFont}"/>
+                <Button Grid.Column="2" Content="✕" Click="Close_Click" Background="Transparent" Foreground="{DynamicResource GoldAccentBrush}" BorderThickness="0" Padding="12,0" FontSize="14" Cursor="Hand"/>
+            </Grid>
+
+            <!-- Bottom Action Buttons -->
+            <Border DockPanel.Dock="Bottom" Background="{DynamicResource BgIvoryBrush}" BorderBrush="{DynamicResource BorderSilverBrush}" BorderThickness="0,1,0,0" Padding="14,10">
+                <StackPanel x:Name="ButtonPanel" Orientation="Horizontal" HorizontalAlignment="Right"/>
+            </Border>
+
+            <!-- Scrollable Content -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="520" Padding="18">
+                <TextBlock x:Name="MessageText" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13.5" FontFamily="{DynamicResource GoharFont}" LineHeight="22"/>
+            </ScrollViewer>
+        </DockPanel>
+    </Border>
+</Window>

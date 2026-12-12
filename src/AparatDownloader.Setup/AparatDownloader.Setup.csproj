@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <ApplicationIcon>..\AparatDownloader.App\Assets\app.ico</ApplicationIcon>
+    <AssemblyName>AparatPlayListDownloader_Setup</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Payload\AparatDownloader.exe" LogicalName="AparatDownloader.exe" />
+    <Resource Include="..\AparatDownloader.App\Assets\logo.png" Link="Assets\logo.png" />
+    <Resource Include="..\AparatDownloader.App\Assets\app.ico" Link="Assets\app.ico" />
+  </ItemGroup>
+</Project>
