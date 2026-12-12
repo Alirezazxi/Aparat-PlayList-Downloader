@@ -304,13 +304,13 @@ internal static class Program
             var transport = new MockTransport(url =>
             {
                 if (url.Contains("vid2") && failVid2) return (HttpStatusCode.NotFound, "{}");
-                return (HttpStatusCode.OK, $$"""
+                return (HttpStatusCode.OK, """
                 {
                   "data": { "attributes": { "title": "Item", "duration": 30,
-                    "file_link_all": [{"profile": "720p", "urls": ["{{server.Url}}"]}]
+                    "file_link_all": [{"profile": "720p", "urls": ["__URL__"]}]
                   }}
                 }
-                """);
+                """.Replace("__URL__", server.Url));
             });
             var ext = new AparatExtractor(transport, logger);
             var engine = new ResumableDownloadEngine(new HttpClient(), logger);
